@@ -1,0 +1,12 @@
+{
+  "name": "Bio Smart AuditDZ",
+  "short_name": "AuditDZ",
+  "description": "المنصة الذكية لتدقيق الفواتير البيئية والبحرية والصيدلانية والتجارية",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#EAF6F9",
+  "theme_color": "#047857",
+  "orientation": "portrait-primary",
+  "lang": "ar",
+  "dir": "rtl"
+}
