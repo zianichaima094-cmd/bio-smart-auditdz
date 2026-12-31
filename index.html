@@ -658,10 +658,10 @@
   <div id="currency-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#07192F]/60 backdrop-blur-[2px] p-4">
     <div class="w-full max-w-sm rounded-2xl border border-[#D8E2EC] bg-white p-5 space-y-3 shadow-2xl dark:border-[#22344D] dark:bg-[#0F1A2B]">
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-bold">عملات الدول / Country Currencies</h3>
+        <h3 id="currency-modal-title" class="text-sm font-bold">عملات الدول</h3>
         <button type="button" onclick="closeCurrencyModal()" class="rounded-lg p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"><i data-lucide="x" class="h-4 w-4"></i></button>
       </div>
-      <input id="currency-search" oninput="renderCurrencyList()" type="search" placeholder="Search country or currency code..." class="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs dark:border-[#2A425F] dark:bg-[#132236] dark:text-white" />
+      <input id="currency-search" oninput="renderCurrencyList()" type="search" placeholder="ابحث عن دولة أو رمز عملة..." class="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs dark:border-[#2A425F] dark:bg-[#132236] dark:text-white" />
       <div id="currency-list" class="max-h-72 overflow-y-auto grid grid-cols-1 gap-1.5 text-xs"></div>
     </div>
   </div>
@@ -868,26 +868,26 @@ INV-005,2026-12-15,ورشة جمع النفايات البحرية,بحري / ب
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const numVal = (v) => { const n = parseFloat(String(v ?? "").replace(/٫/g, ".").replace(/[^0-9.\-]/g, "")); return isNaN(n) ? 0 : n; };
     
-    const COUNTRY_CURRENCIES = [
-      { country: "الجزائر · Algeria", code: "DZD", symbol: "د.ج", rateFromDzd: 1 },
-      { country: "المغرب · Morocco", code: "MAD", symbol: "MAD", rateFromDzd: 0.074 },
-      { country: "تونس · Tunisia", code: "TND", symbol: "TND", rateFromDzd: 0.023 },
-      { country: "السعودية · Saudi Arabia", code: "SAR", symbol: "SAR", rateFromDzd: 0.028 },
-      { country: "الإمارات · UAE", code: "AED", symbol: "AED", rateFromDzd: 0.027 },
-      { country: "قطر · Qatar", code: "QAR", symbol: "QAR", rateFromDzd: 0.027 },
-      { country: "الكويت · Kuwait", code: "KWD", symbol: "KWD", rateFromDzd: 0.0023 },
-      { country: "مصر · Egypt", code: "EGP", symbol: "EGP", rateFromDzd: 0.37 },
-      { country: "الولايات المتحدة · USA", code: "USD", symbol: "$", rateFromDzd: 0.0074 },
-      { country: "منطقة اليورو · Eurozone", code: "EUR", symbol: "€", rateFromDzd: 0.0068 },
-      { country: "بريطانيا · UK", code: "GBP", symbol: "£", rateFromDzd: 0.0058 },
-      { country: "سويسرا · Switzerland", code: "CHF", symbol: "CHF", rateFromDzd: 0.0065 },
-      { country: "كندا · Canada", code: "CAD", symbol: "CAD", rateFromDzd: 0.010 },
-      { country: "اليابان · Japan", code: "JPY", symbol: "¥", rateFromDzd: 1.14 },
-      { country: "الصين · China", code: "CNY", symbol: "¥", rateFromDzd: 0.053 },
-      { country: "تركيا · Türkiye", code: "TRY", symbol: "₺", rateFromDzd: 0.26 },
-      { country: "كوريا الجنوبية · South Korea", code: "KRW", symbol: "₩", rateFromDzd: 10.2 },
-      { country: "الهند · India", code: "INR", symbol: "₹", rateFromDzd: 0.63 }
-    ];
+  const COUNTRY_CURRENCIES = [
+  { code: "DZD", symbol: "د.ج", rateFromDzd: 1, names: { ar: "الجزائر · دينار جزائري", fr: "Algérie · Dinar algérien", en: "Algeria · Algerian Dinar" } },
+  { code: "MAD", symbol: "د.م", rateFromDzd: 0.074, names: { ar: "المغرب · درهم مغربي", fr: "Maroc · Dirham marocain", en: "Morocco · Moroccan Dirham" } },
+  { code: "TND", symbol: "د.ت", rateFromDzd: 0.023, names: { ar: "تونس · دينار تونسي", fr: "Tunisie · Dinar tunisien", en: "Tunisia · Tunisian Dinar" } },
+  { code: "SAR", symbol: "ر.س", rateFromDzd: 0.028, names: { ar: "السعودية · ريال سعودي", fr: "Arabie saoudite · Riyal saoudien", en: "Saudi Arabia · Saudi Riyal" } },
+  { code: "AED", symbol: "د.إ", rateFromDzd: 0.027, names: { ar: "الإمارات · درهم إماراتي", fr: "Émirats · Dirham émirati", en: "UAE · UAE Dirham" } },
+  { code: "QAR", symbol: "ر.ق", rateFromDzd: 0.027, names: { ar: "قطر · ريال قطري", fr: "Qatar · Riyal qatari", en: "Qatar · Qatari Riyal" } },
+  { code: "KWD", symbol: "د.ك", rateFromDzd: 0.0023, names: { ar: "الكويت · دينار كويتي", fr: "Koweït · Dinar koweïtien", en: "Kuwait · Kuwaiti Dinar" } },
+  { code: "EGP", symbol: "ج.م", rateFromDzd: 0.37, names: { ar: "مصر · جنيه مصري", fr: "Égypte · Livre égyptienne", en: "Egypt · Egyptian Pound" } },
+  { code: "USD", symbol: "$", rateFromDzd: 0.0074, names: { ar: "الولايات المتحدة · دولار أمريكي", fr: "États-Unis · Dollar américain", en: "USA · US Dollar" } },
+  { code: "EUR", symbol: "€", rateFromDzd: 0.0068, names: { ar: "منطقة اليورو · أورو", fr: "Zone euro · Euro", en: "Eurozone · Euro" } },
+  { code: "GBP", symbol: "£", rateFromDzd: 0.0058, names: { ar: "بريطانيا · جنيه إسترليني", fr: "Royaume-Uni · Livre sterling", en: "UK · British Pound" } },
+  { code: "CHF", symbol: "CHF", rateFromDzd: 0.0065, names: { ar: "سويسرا · فرنك سويسري", fr: "Suisse · Franc suisse", en: "Switzerland · Swiss Franc" } },
+  { code: "CAD", symbol: "CAD", rateFromDzd: 0.010, names: { ar: "كندا · دولار كندي", fr: "Canada · Dollar canadien", en: "Canada · Canadian Dollar" } },
+  { code: "JPY", symbol: "¥", rateFromDzd: 1.14, names: { ar: "اليابان · ين ياباني", fr: "Japon · Yen japonais", en: "Japan · Japanese Yen" } },
+  { code: "CNY", symbol: "¥", rateFromDzd: 0.053, names: { ar: "الصين · يوان صيني", fr: "Chine · Yuan chinois", en: "China · Chinese Yuan" } },
+  { code: "TRY", symbol: "₺", rateFromDzd: 0.26, names: { ar: "تركيا · ليرة تركية", fr: "Turquie · Livre turque", en: "Türkiye · Turkish Lira" } },
+  { code: "KRW", symbol: "₩", rateFromDzd: 10.2, names: { ar: "كوريا الجنوبية · وون كوري", fr: "Corée du Sud · Won sud-coréen", en: "South Korea · South Korean Won" } },
+  { code: "INR", symbol: "₹", rateFromDzd: 0.63, names: { ar: "الهند · روبية هندية", fr: "Inde · Roupie indienne", en: "India · Indian Rupee" } }
+];
     let currentCurrency = localStorage.getItem(STORAGE.currency) || "DZD";
     function getCurrencyMeta() {
       return COUNTRY_CURRENCIES.find((c) => c.code === currentCurrency) || COUNTRY_CURRENCIES[0];
@@ -912,12 +912,52 @@ INV-005,2026-12-15,ورشة جمع النفايات البحرية,بحري / ب
     function closeCurrencyModal() {
       document.getElementById("currency-modal").classList.add("hidden");
     }
-    function renderCurrencyList() {
-      const q = (document.getElementById("currency-search")?.value || "").toLowerCase();
-      document.getElementById("currency-list").innerHTML = COUNTRY_CURRENCIES
-        .filter((c) => c.country.toLowerCase().includes(q) || c.code.toLowerCase().includes(q))
-        .map((c) => `<button type="button" onclick="applyCurrency('${c.code}');closeCurrencyModal()" class="w-full flex items-center justify-between rounded-lg px-3 py-2 font-bold border cursor-pointer ${c.code === currentCurrency ? "border-[#047857] bg-[#ECFDF5] text-[#047857]" : "border-[#E6ECF2] dark:border-[#22344D]"}"><span>${c.country}</span><span class="font-tabular text-[11px]">${c.code} (${c.symbol})</span></button>`).join("");
-    }
+    const CURRENCY_MODAL_TEXT = {
+  ar: { title: "عملات الدول", placeholder: "ابحث عن دولة أو رمز عملة..." },
+  fr: { title: "Devises des pays", placeholder: "Rechercher un pays ou un code..." },
+  en: { title: "Country Currencies", placeholder: "Search country or currency code..." }
+};
+
+function getActiveLangCode() {
+  const raw = (typeof currentLang !== "undefined" ? currentLang : document.documentElement.lang || "ar").toLowerCase();
+  if (raw.startsWith("ar")) return "ar";
+  if (raw.startsWith("fr")) return "fr";
+  if (raw.startsWith("en")) return "en";
+  return document.documentElement.dir === "rtl" ? "ar" : "en";
+}
+
+function getCurrencyLabel(item) {
+  const lang = getActiveLangCode();
+  const names = item.names || {};
+  return names[lang] || names.en || names.ar || item.country || item.code;
+}
+
+function syncCurrencyModalLang() {
+  const lang = getActiveLangCode();
+  const txt = CURRENCY_MODAL_TEXT[lang] || CURRENCY_MODAL_TEXT.en;
+  const modal = document.getElementById("currency-modal");
+  if (!modal) return;
+  modal.dir = document.documentElement.dir || (lang === "ar" ? "rtl" : "ltr");
+  const titleEl = modal.querySelector("h3");
+  const searchEl = document.getElementById("currency-search");
+  if (titleEl) titleEl.textContent = txt.title;
+  if (searchEl) searchEl.placeholder = txt.placeholder;
+}
+
+function renderCurrencyList() {
+  syncCurrencyModalLang();
+  const q = (document.getElementById("currency-search")?.value || "").trim().toLowerCase();
+  const listEl = document.getElementById("currency-list");
+  if (!listEl) return;
+  listEl.innerHTML = COUNTRY_CURRENCIES
+    .filter((c) => {
+      const allNames = [c.country, ...Object.values(c.names || {})].filter(Boolean).join(" ").toLowerCase();
+      return !q || allNames.includes(q) || c.code.toLowerCase().includes(q) || String(c.symbol || "").toLowerCase().includes(q);
+    })
+    .map((c) => `<button type="button" onclick="applyCurrency('${c.code}');closeCurrencyModal()" class="w-full flex items-center justify-between rounded-lg px-3 py-2 font-bold border cursor-pointer ${c.code === currentCurrency ? "border-[#047857] bg-[#ECFDF5] text-[#047857]" : "border-[#E6ECF2] dark:border-[#22344D]"}"><span>${esc(getCurrencyLabel(c))}</span><span class="font-tabular text-[11px]">${c.code} (${c.symbol})</span></button>`)
+    .join("");
+}
+    
 
     const fmtMoney = (n) => { const cm = getCurrencyMeta(); const val = Number(n || 0) * (cm.rateFromDzd || 1); return `${val.toLocaleString("en-US", { maximumFractionDigits: 2 })} ${cm.code}`; };
     const refreshIcons = () => { if (window.lucide) lucide.createIcons(); };
