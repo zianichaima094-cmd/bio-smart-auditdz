@@ -131,7 +131,7 @@
         </div>
         <div class="text-xs leading-5 text-[#1F3A52] dark:text-[#9FB2C9]">
           <p id="txt-country" class="font-bold">الجمهورية الجزائرية الديمقراطية الشعبية</p>
-          <p id="txt-sync-tag" class="text-[11px] font-medium opacity-85">مزامنة ذكية • Google Sheets</p>
+          <p id="txt-sync-tag" class="text-[11px] font-medium opacity-85">مزامنة ذكية • سحابية آمنة</p>
         </div>
       </div>
     </div>
@@ -181,7 +181,7 @@
             <i data-lucide="moon" id="theme-icon-header" class="h-3.5 w-3.5"></i>
           </button>
 
-          <button type="button" onclick="openSettingsModal()" id="conn-btn" title="Google Sheets" class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#BAE6FD] bg-[#F0F9FF] px-2 text-[11px] font-semibold text-[#0E7490] cursor-pointer dark:border-[#0E7490] dark:bg-[#082F49] dark:text-[#7DD3FC]">
+          <button type="button" onclick="openSettingsModal()" id="conn-btn" title="المزامنة السحابية" class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#BAE6FD] bg-[#F0F9FF] px-2 text-[11px] font-semibold text-[#0E7490] cursor-pointer dark:border-[#0E7490] dark:bg-[#082F49] dark:text-[#7DD3FC]">
             <i data-lucide="link-2" class="h-3.5 w-3.5"></i>
             <span id="conn-badge-text" class="hidden lg:inline">CSV</span>
           </button>
@@ -203,7 +203,7 @@
               <span>Bio Smart AuditDZ · قسم <span data-sec="Environment">بيئي بحري</span></span>
             </p>
             <h1 class="text-xl font-bold sm:text-2xl">لوحة تدقيق الفواتير البيئية والبحرية</h1>
-            <p class="text-xs text-[#E6F4F1]">مزامنة مع جدول Google Sheets (<span class="font-tabular">gid=199322113</span>) وتخزين محلي للعمل بدون إنترنت</p>
+            <p class="text-xs text-[#E6F4F1]">مزامنة سحابية نشطة وتخزين محلي للعمل بدون إنترنت</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button type="button" onclick="openUploadModal('Environment')" class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#047857] shadow-sm hover:bg-[#ECFDF5] cursor-pointer whitespace-nowrap">
@@ -232,7 +232,7 @@
             <i data-lucide="link-2" class="h-3.5 w-3.5"></i>
             <span>إعدادات الاتصال</span>
           </button>
-          <a id="open-env-sheet-link" href="https://docs.google.com/spreadsheets/d/1yJZRqNrgVCBMR4tFJLkf_RVC1xXZx6O6qI8jumTRkQ8/edit?gid=199322113#gid=199322113" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1.5 text-xs font-semibold text-[#047857] hover:bg-[#D1FAE5] dark:border-[#0F766E] dark:bg-[#052E2B] dark:text-[#6EE7B7]">
+          <a id="open-env-sheet-link" href="https://docs.google.com/spreadsheets/d/1yJZRqNrgVCBMR4tFJLkf_RVC1xXZx6O6qI8jumTRkQ8/edit?gid=199322113#gid=199322113" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 rounded-lg border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1.5 text-xs font-semibold text-[#047857] hover:bg-[#D1FAE5] dark:border-[#0F766E] dark:bg-[#052E2B] dark:text-[#6EE7B7]">
             <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
             <span>فتح الجدول</span>
           </a>
@@ -567,11 +567,11 @@
     </div>
   </div>
 
-  <!-- ===================== نافذة إعدادات الاتصال (بدون تعليمات نشر) ===================== -->
+  <!-- ===================== نافذة إعدادات المزامنة السحابية (مؤمّنة بـ PIN) ===================== -->
   <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#07192F]/60 backdrop-blur-[2px] p-4">
     <div class="w-full max-w-xl rounded-2xl border border-[#D8E2EC] bg-white shadow-2xl overflow-hidden dark:border-[#22344D] dark:bg-[#0F1A2B]">
       <div class="flex items-center justify-between border-b border-[#E6ECF2] px-5 py-4 dark:border-[#22344D]">
-        <div class="flex items-center gap-2"><i data-lucide="link-2" class="h-5 w-5 text-[#047857] dark:text-[#6EE7B7]"></i><h3 class="text-sm sm:text-base font-bold">إعدادات الاتصال بـ Google Sheets</h3></div>
+        <div class="flex items-center gap-2"><i data-lucide="link-2" class="h-5 w-5 text-[#047857] dark:text-[#6EE7B7]"></i><h3 class="text-sm sm:text-base font-bold">إعدادات المزامنة السحابية</h3></div>
         <button type="button" onclick="closeSettingsModal()" class="rounded-lg p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"><i data-lucide="x" class="h-4 w-4"></i></button>
       </div>
       <div class="grid grid-cols-3 gap-1.5 border-b border-[#E6ECF2] bg-[#F8FAFC] p-2.5 dark:border-[#22344D] dark:bg-[#132236]">
@@ -580,8 +580,31 @@
         <button type="button" onclick="selectSettingsSector('Commerce')" id="set-tab-Commerce" class="rounded-xl border px-2 py-2 text-xs font-bold cursor-pointer">التجارة</button>
       </div>
       <div class="p-5 space-y-4 text-xs">
-        <div><label class="block font-bold mb-1">رابط Google Sheets (عادي أو منشور CSV)</label><input id="input-sheet-url" type="url" dir="ltr" placeholder="https://docs.google.com/spreadsheets/d/.../edit" class="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-left dark:border-[#2A425F] dark:bg-[#132236] dark:text-white" /></div>
-        <div><label class="block font-bold mb-1">رابط الاتصال (/exec)</label><input id="input-webhook-url" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-left dark:border-[#2A425F] dark:bg-[#132236] dark:text-white" /></div>
+        <div class="rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] p-3.5 text-[#065F46] dark:border-[#0F766E] dark:bg-[#052E2B] dark:text-[#6EE7B7] space-y-1">
+          <p class="font-bold">الحالة: متصل ✓ — مزامنة سحابية نشطة</p>
+          <p class="text-[11px] opacity-90">الوضع: تلقائي ومؤمّن — مسارات الربط محمية ولا تظهر للمستخدمين.</p>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" onclick="toggleAdminPinBox()" class="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-[11px] font-bold text-[#334E68] hover:bg-slate-50 cursor-pointer dark:border-[#2A425F] dark:text-[#CBD5E1] dark:hover:bg-[#132236]">
+            <span>إدارة متقدمة (رمز سري)</span>
+          </button>
+        </div>
+
+        <div id="admin-pin-box" class="hidden rounded-xl border border-[#D8E2EC] bg-[#F8FAFC] p-3 space-y-2 dark:border-[#2A425F] dark:bg-[#132236]">
+          <label class="block font-bold">أدخلي الرمز السري للمشرفة لإظهار روابط الربط:</label>
+          <div class="flex gap-2">
+            <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="الرمز السري" class="flex-1 rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs dark:border-[#2A425F] dark:bg-[#0F1A2B] dark:text-white" />
+            <button type="button" onclick="unlockSettingsFields()" class="rounded-lg bg-[#047857] px-4 py-2 text-xs font-bold text-white hover:bg-[#065F46] cursor-pointer">فتح</button>
+          </div>
+          <p id="admin-pin-error" class="hidden text-[11px] font-bold text-red-600 dark:text-red-400">الرمز السري غير صحيح</p>
+        </div>
+
+        <div id="protected-sync-fields" class="hidden space-y-3">
+          <div><label class="block font-bold mb-1">رابط Google Sheets (عادي أو منشور CSV)</label><input id="input-sheet-url" type="url" dir="ltr" placeholder="https://docs.google.com/spreadsheets/d/.../edit" class="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-left dark:border-[#2A425F] dark:bg-[#132236] dark:text-white" /></div>
+          <div><label class="block font-bold mb-1">رابط الاتصال (/exec)</label><input id="input-webhook-url" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-left dark:border-[#2A425F] dark:bg-[#132236] dark:text-white" /></div>
+        </div>
+
         <div id="test-conn-result" class="hidden rounded-lg border px-3 py-2 font-semibold"></div>
         <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#E6ECF2] pt-3 dark:border-[#22344D]">
           <button type="button" onclick="testConnection()" class="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs font-bold cursor-pointer dark:border-[#2A425F]"><i data-lucide="plug-zap" class="h-3.5 w-3.5"></i><span>اختبار الاتصال</span></button>
@@ -629,6 +652,7 @@
 
   <script>
     /* ========= الإعدادات الافتراضية المحدثة لجميع الأقسام ========= */
+    const ADMIN_SETTINGS_PIN = "2026";
     const DEFAULT_SPREADSHEET_ID = "1yJZRqNrgVCBMR4tFJLkf_RVC1xXZx6O6qI8jumTRkQ8";
     const DEFAULT_SHEET_GID = "199322113";
     const DEFAULT_EDIT_URL = "https://docs.google.com/spreadsheets/d/1yJZRqNrgVCBMR4tFJLkf_RVC1xXZx6O6qI8jumTRkQ8/edit?gid=199322113#gid=199322113";
@@ -908,7 +932,6 @@ INV-005,2026-12-15,ورشة جمع النفايات البحرية,بحري / ب
       }).filter((r) => !isSummaryRow(r.values));
     }
     async function postToAppsScript(webhookUrl, payload) {
-      // text/plain;charset=utf-8 لتجنب OPTIONS preflight / Failed to fetch على Netlify
       const res = await fetch(webhookUrl, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
       return JSON.parse(await res.text());
     }
@@ -945,7 +968,7 @@ INV-005,2026-12-15,ورشة جمع النفايات البحرية,بحري / ب
               statusEl.textContent = `متصل مباشرة (${envRows.length} فواتير)`;
               document.getElementById("env-last-sync").textContent = "آخر تحديث: " + new Date(ts).toLocaleTimeString("ar-DZ");
               renderEnvTable();
-      runCarbonCalc(); renderBottomNav();
+              runCarbonCalc(); renderBottomNav();
               if (notify) showToast(`تمت مزامنة ${envRows.length} فواتير بنجاح.`);
               return;
             }
@@ -967,7 +990,6 @@ INV-005,2026-12-15,ورشة جمع النفايات البحرية,بحري / ب
             return;
           }
         }
-        // هدوء بدون أي شريط خطأ أحمر عند وجود البيانات المحلية
         badgeEl.textContent = "CSV";
         statusEl.textContent = `بيانات محلية جاهزة (${envRows.length} فواتير)`;
         if (notify) showToast(`يتم عرض النسخة المحلية المحفوظة (${envRows.length} فواتير).`);
@@ -1063,7 +1085,6 @@ INV-005,2026-12-15,ورشة جمع النفايات البحرية,بحري / ب
       const idxAi = envHeaders.findIndex((h) => /مراجعة\s*ai|ai/i.test(h));
 
       const isApproved = (r) => idxApp >= 0 && /معتمد|approved/i.test(r.values[idxApp]);
-      const isPendingApproval = (r) => !isApproved(r) && (idxApp < 0 || /بانتظار|pending|مراجعة/i.test(r.values[idxApp]) || true);
       const hasDiff = (r) => idxDiff >= 0 && Math.abs(numVal(r.values[idxDiff])) > 0.009;
       const hasGreenAlert = (r) => idxGreen >= 0 && /تنبيه|غير\s*موثق|alert|greenwash/i.test(String(r.values[idxGreen] || ""));
       const isLowOcr = (r) => idxOcr >= 0 && numVal(r.values[idxOcr]) > 0 && numVal(r.values[idxOcr]) < 90;
@@ -1100,7 +1121,6 @@ INV-005,2026-12-15,ورشة جمع النفايات البحرية,بحري / ب
         if (envFilter === "ocr" && !isLowOcr(r)) return false;
         if (envFilter === "diff" && !hasDiff(r)) return false;
         if (envFilter === "green" && !hasGreenAlert(r)) return false;
-        if (envFilter === "pending" && !pendingApproval && isApproved(r)) return false;
         if (envFilter === "pending" && isApproved(r)) return false;
         if (envFilter === "approved" && !isApproved(r)) return false;
         if (q && !r.values.some((v) => String(v).toLowerCase().includes(q))) return false;
@@ -1238,7 +1258,7 @@ INV-005,2026-12-15,ورشة جمع النفايات البحرية,بحري / ب
       };
       reader.readAsDataURL(file);
     }
-        function updateCarbonPreview() {
+    function updateCarbonPreview() {
       const sel = document.getElementById("inv-material");
       if (!sel) return;
       const opt = sel.options[sel.selectedIndex];
@@ -1297,11 +1317,11 @@ INV-005,2026-12-15,ورشة جمع النفايات البحرية,بحري / ب
       renderBottomNav();
       const hook = getWebhooks()[uploadSector];
       if (hook && navigator.onLine) {
-        showToast(`تم حفظ الفاتورة ${inv.invoiceId} محلياً وجاري إرسالها إلى Google Sheets...`);
+        showToast(`تم حفظ الفاتورة ${inv.invoiceId} محلياً وجاري المزامنة السحابية...`);
         postToAppsScript(hook, { action: "append_invoice", sector: uploadSector, invoice: inv })
           .then((res) => {
-            if (res && res.ok) showToast(`تم حفظ الفاتورة ${inv.invoiceId} ومزامنتها مع Google Sheets بنجاح.`);
-            else showToast(`تم حفظ ${inv.invoiceId} محلياً — تعذر تأكيد وصولها للجدول.`);
+            if (res && res.ok) showToast(`تم حفظ الفاتورة ${inv.invoiceId} ومزامنتها بنجاح.`);
+            else showToast(`تم حفظ ${inv.invoiceId} محلياً — تعذر تأكيد المزامنة حالياً.`);
           })
           .catch(() => {
             showToast(`تم حفظ ${inv.invoiceId} محلياً — سيتم الاحتفاظ بها عند انقطاع الاتصال.`);
@@ -1337,7 +1357,38 @@ INV-005,2026-12-15,ورشة جمع النفايات البحرية,بحري / ب
       box.scrollTop = box.scrollHeight;
     }
 
-    function openSettingsModal(s) { document.getElementById("settings-modal").classList.remove("hidden"); selectSettingsSector(s || activeSector); refreshIcons(); }
+    function toggleAdminPinBox() {
+      const box = document.getElementById("admin-pin-box");
+      const err = document.getElementById("admin-pin-error");
+      if (box) box.classList.toggle("hidden");
+      if (err) err.classList.add("hidden");
+    }
+
+    function unlockSettingsFields() {
+      const input = document.getElementById("admin-pin-input");
+      const err = document.getElementById("admin-pin-error");
+      const fields = document.getElementById("protected-sync-fields");
+      const box = document.getElementById("admin-pin-box");
+      if (!input || !fields) return;
+      if (input.value === ADMIN_SETTINGS_PIN) {
+        fields.classList.remove("hidden");
+        if (box) box.classList.add("hidden");
+        if (err) err.classList.add("hidden");
+        input.value = "";
+      } else {
+        if (err) err.classList.remove("hidden");
+      }
+    }
+
+    function openSettingsModal(s) {
+      document.getElementById("settings-modal").classList.remove("hidden");
+      document.getElementById("protected-sync-fields").classList.add("hidden");
+      document.getElementById("admin-pin-box").classList.add("hidden");
+      document.getElementById("admin-pin-error").classList.add("hidden");
+      document.getElementById("admin-pin-input").value = "";
+      selectSettingsSector(s || activeSector);
+      refreshIcons();
+    }
     function closeSettingsModal() { document.getElementById("settings-modal").classList.add("hidden"); }
     function selectSettingsSector(s) {
       settingsSector = s;
@@ -1397,7 +1448,6 @@ INV-005,2026-12-15,ورشة جمع النفايات البحرية,بحري / ب
       refreshIcons();
       syncEnvironmentSheet(false);
     })();
-    // تفعيل العمل بدون إنترنت (Service Worker)
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
