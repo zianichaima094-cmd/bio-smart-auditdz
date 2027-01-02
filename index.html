@@ -727,10 +727,10 @@ INV-005,2026-12-15,ورشة جمع النفايات البحرية,بحري / ب
       Commerce:    { icon: "store", hex: "#B45309", softBg: "#F8F7F2", softBgDark: "#0B111E", border: "#DFD6C0", borderDark: "#3B3222", pill: "#FEF3C7", bar: "from-[#0B2545] to-[#D97706]" }
     };
 
-    const WORLD_LANGUAGES = [
-      { code: "ar", name: "العربية", dir: "rtl" },
-      { code: "fr", name: "Français", dir: "ltr" },
-      { code: "en", name: "English", dir: "ltr" },
+   const WORLD_LANGUAGES = [
+      { code: "ar", name: "العربية", dir: "rtl", sectors: { Environment: "بيئي بحري", Pharmacy: "الصيدلة", Commerce: "التجارة" }, solutions: "حلول", start: "ابدأ الآن", sub: "منصة التدقيق الذكية", headline: "تدقيق فواتير ذكي<br/>ومستدام", secWord: "قسم" },
+      { code: "fr", name: "Français", dir: "ltr", sectors: { Environment: "Éco-Marin", Pharmacy: "Pharmacie", Commerce: "Commerce" }, solutions: "Solutions", start: "Commencer", sub: "Plateforme d’audit intelligente", headline: "Audit intelligent<br/>et durable", secWord: "Section" },
+      { code: "en", name: "English", dir: "ltr", sectors: { Environment: "Eco-Marine", Pharmacy: "Pharmacy", Commerce: "Commerce" }, solutions: "Solutions", start: "Start Now", sub: "Smart Auditing Platform", headline: "Smart & Sustainable<br/>Invoice Auditing", secWord: "Sector" },
       { code: "es", name: "Español", dir: "ltr" },
       { code: "de", name: "Deutsch", dir: "ltr" },
       { code: "it", name: "Italiano", dir: "ltr" },
@@ -739,13 +739,117 @@ INV-005,2026-12-15,ورشة جمع النفايات البحرية,بحري / ب
       { code: "zh", name: "中文", dir: "ltr" },
       { code: "ja", name: "日本語", dir: "ltr" },
       { code: "ko", name: "한국어", dir: "ltr" },
+      { code: "tr", name: "Türkçe", dir: "ltr" },
       { code: "hi", name: "हिन्दी", dir: "ltr" },
+      { code: "bn", name: "বাংলা", dir: "ltr" },
+      { code: "pa", name: "ਪੰਜਾਬੀ", dir: "ltr" },
       { code: "ur", name: "اردو", dir: "rtl" },
       { code: "fa", name: "فارسی", dir: "rtl" },
-      { code: "tr", name: "Türkçe", dir: "ltr" },
-      { code: "ber", name: "ⵜⴰⵎⴰⵣⵉⵖⵜ", dir: "ltr" }
+      { code: "he", name: "עברית", dir: "rtl" },
+      { code: "ps", name: "پښتو", dir: "rtl" },
+      { code: "sd", name: "سنڌي", dir: "rtl" },
+      { code: "yi", name: "ייִדיש", dir: "rtl" },
+      { code: "ug", name: "ئۇيغۇرچە", dir: "rtl" },
+      { code: "ckb", name: "کوردی (سۆرانی)", dir: "rtl" },
+      { code: "dv", name: "ދިވެހި", dir: "rtl" },
+      { code: "ber", name: "ⵜⴰⵎⴰⵣⵉⵖⵜ", dir: "ltr" },
+      { code: "kab", name: "Taqbaylit", dir: "ltr" },
+      { code: "nl", name: "Nederlands", dir: "ltr" },
+      { code: "sv", name: "Svenska", dir: "ltr" },
+      { code: "no", name: "Norsk", dir: "ltr" },
+      { code: "da", name: "Dansk", dir: "ltr" },
+      { code: "fi", name: "Suomi", dir: "ltr" },
+      { code: "is", name: "Íslenska", dir: "ltr" },
+      { code: "pl", name: "Polski", dir: "ltr" },
+      { code: "cs", name: "Čeština", dir: "ltr" },
+      { code: "sk", name: "Slovenčina", dir: "ltr" },
+      { code: "hu", name: "Magyar", dir: "ltr" },
+      { code: "ro", name: "Română", dir: "ltr" },
+      { code: "bg", name: "Български", dir: "ltr" },
+      { code: "uk", name: "Українська", dir: "ltr" },
+      { code: "be", name: "Беларуская", dir: "ltr" },
+      { code: "sr", name: "Српски", dir: "ltr" },
+      { code: "hr", name: "Hrvatski", dir: "ltr" },
+      { code: "bs", name: "Bosanski", dir: "ltr" },
+      { code: "sl", name: "Slovenščina", dir: "ltr" },
+      { code: "mk", name: "Македонски", dir: "ltr" },
+      { code: "sq", name: "Shqip", dir: "ltr" },
+      { code: "el", name: "Ελληνικά", dir: "ltr" },
+      { code: "et", name: "Eesti", dir: "ltr" },
+      { code: "lv", name: "Latviešu", dir: "ltr" },
+      { code: "lt", name: "Lietuvių", dir: "ltr" },
+      { code: "ga", name: "Gaeilge", dir: "ltr" },
+      { code: "cy", name: "Cymraeg", dir: "ltr" },
+      { code: "mt", name: "Malti", dir: "ltr" },
+      { code: "eu", name: "Euskara", dir: "ltr" },
+      { code: "ca", name: "Català", dir: "ltr" },
+      { code: "gl", name: "Galego", dir: "ltr" },
+      { code: "az", name: "Azərbaycan", dir: "ltr" },
+      { code: "ka", name: "ქართული", dir: "ltr" },
+      { code: "hy", name: "Հայերեն", dir: "ltr" },
+      { code: "kk", name: "Қазақ тілі", dir: "ltr" },
+      { code: "uz", name: "Oʻzbek", dir: "ltr" },
+      { code: "ky", name: "Кыргызча", dir: "ltr" },
+      { code: "tg", name: "Тоҷикӣ", dir: "ltr" },
+      { code: "mn", name: "Монгол", dir: "ltr" },
+      { code: "vi", name: "Tiếng Việt", dir: "ltr" },
+      { code: "th", name: "ไทย", dir: "ltr" },
+      { code: "id", name: "Bahasa Indonesia", dir: "ltr" },
+      { code: "ms", name: "Bahasa Melayu", dir: "ltr" },
+      { code: "tl", name: "Filipino", dir: "ltr" },
+      { code: "km", name: "ខ្មែរ", dir: "ltr" },
+      { code: "lo", name: "ລາວ", dir: "ltr" },
+      { code: "my", name: "မြန်မာ", dir: "ltr" },
+      { code: "ta", name: "தமிழ்", dir: "ltr" },
+      { code: "te", name: "తెలుగు", dir: "ltr" },
+      { code: "kn", name: "ಕನ್ನಡ", dir: "ltr" },
+      { code: "ml", name: "മലയാളം", dir: "ltr" },
+      { code: "mr", name: "मराठी", dir: "ltr" },
+      { code: "gu", name: "ગુજરાતી", dir: "ltr" },
+      { code: "si", name: "සිංහල", dir: "ltr" },
+      { code: "ne", name: "नेपाली", dir: "ltr" },
+      { code: "am", name: "አማርኛ", dir: "ltr" },
+      { code: "sw", name: "Kiswahili", dir: "ltr" },
+      { code: "ha", name: "Hausa", dir: "ltr" },
+      { code: "yo", name: "Yorùbá", dir: "ltr" },
+      { code: "ig", name: "Igbo", dir: "ltr" },
+      { code: "zu", name: "isiZulu", dir: "ltr" },
+      { code: "xh", name: "isiXhosa", dir: "ltr" },
+      { code: "af", name: "Afrikaans", dir: "ltr" }
     ];
+const RTL_TIME_LANGS = new Set(["ar", "ur", "fa", "he", "ps", "sd", "yi", "ug", "ckb", "dv"]);
 
+function formatTimeByLang(date = new Date(), langCode = "en") {
+  const lang = (typeof WORLD_LANGUAGES !== "undefined"
+    ? WORLD_LANGUAGES.find((l) => l.code === langCode)
+    : null) || {};
+
+  const h24 = date.getHours();
+  const min = String(date.getMinutes()).padStart(2, "0");
+  const sec = String(date.getSeconds()).padStart(2, "0");
+
+  if (lang.hour12 === false) {
+    return `${String(h24).padStart(2, "0")}:${min}:${sec}`;
+  }
+
+  const isPM = h24 >= 12;
+  const h12 = h24 % 12 || 12;
+
+  let period = "AM";
+  if (langCode === "en" || langCode === "fr") {
+    period = isPM ? "PM" : "AM";
+} else if (langCode === "ar") {
+  period = isPM ? "م" : "ص";
+  } else if (lang.am || lang.pm) {
+    period = isPM ? (lang.pm || "PM") : (lang.am || "AM");
+  } else if (lang.dir === "rtl" || RTL_TIME_LANGS.has(langCode)) {
+    period = isPM ? "م" : "ص";
+  } else {
+    period = isPM ? "PM" : "AM";
+  }
+
+  return `${h12}:${min}:${sec} ${period}`;
+}
     const BASE_UI = {
       ar: {
         sectors: { Environment: "بيئي بحري", Pharmacy: "الصيدلة", Commerce: "التجارة" },
@@ -1338,7 +1442,10 @@ INV-005,2026-12-15,ورشة جمع النفايات البحرية,بحري / ب
               const ts = new Date().toISOString();
               saveJson(STORAGE.envCache, { headers: envHeaders, rows: envRows, ts });
               badgeEl.textContent = "LIVE";
-              document.getElementById("env-last-sync").textContent = new Date(ts).toLocaleTimeString();
+              document.getElementById("env-last-sync").textContent = formatTimeByLang(
+  new Date(ts),
+  typeof currentLang !== "undefined" ? currentLang : (document.documentElement.lang || "en")
+);
               renderEnvTable(); runCarbonCalc(); renderBottomNav();
               if (notify) showToast(`Synced ${envRows.length}`);
               return;
@@ -1354,7 +1461,10 @@ INV-005,2026-12-15,ورشة جمع النفايات البحرية,بحري / ب
             const ts = new Date().toISOString();
             saveJson(STORAGE.envCache, { headers: envHeaders, rows: envRows, ts });
             badgeEl.textContent = "CSV";
-            document.getElementById("env-last-sync").textContent = new Date(ts).toLocaleTimeString();
+            document.getElementById("env-last-sync").textContent = formatTimeByLang(
+  new Date(ts),
+  typeof currentLang !== "undefined" ? currentLang : (document.documentElement.lang || "en")
+);
             renderEnvTable(); renderBottomNav();
             if (notify) showToast(`CSV: ${envRows.length}`);
             return;
